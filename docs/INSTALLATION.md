@@ -1,4 +1,3 @@
-[INSTALLATION.md](https://github.com/user-attachments/files/36241111/INSTALLATION.md)
 # Installer Ligne Bleue pour votre club
 
 Comptez environ 30 minutes. Deux comptes gratuits sont nécessaires : **Supabase** (base de données et connexions) et **Netlify** (hébergement du site).
