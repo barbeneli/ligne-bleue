@@ -9,6 +9,8 @@ Import depuis un tableur, pour les ligues sans site fédéral exploitable :
 - les matchs déjà présents sont mis à jour sans perdre notes, tirs ni scores par tiers ;
 - modèles CSV téléchargeables dans l'application et dans `exemples/`.
 
+Aussi : bandeau d'alerte si `club.config.js` est absent ou contient une erreur de frappe ; guide d'installation détaillé pour les débutants (téléchargement, éditeur de texte, mise à jour sur Netlify, dépannage).
+
 ## 3.2 – 11 décembre 2026
 L'application s'adapte à toute ligue mineure, uniquement par `club.config.js` :
 - textes au féminin ou au masculin (`gender`) ;
