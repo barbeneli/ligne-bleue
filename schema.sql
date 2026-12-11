@@ -13,8 +13,8 @@ create table if not exists public.docs (
 
 -- 2. Qui a accès
 create table if not exists public.staff    (email text primary key);  -- peut tout modifier
-create table if not exists public.lecteurs (email text primary key);  -- compte d'équipe des joueuses (lecture)
-create table if not exists public.joueuses (nom   text primary key);  -- noms de famille autorisés à se connecter
+create table if not exists public.lecteurs (email text primary key);  -- compte d'équipe partagé (lecture seule)
+create table if not exists public.joueuses (nom   text primary key);  -- noms de famille autorisés à se connecter (joueurs et joueuses ; nom de table historique)
 
 alter table public.docs     enable row level security;
 alter table public.staff    enable row level security;
@@ -96,15 +96,15 @@ insert into public.staff (email) values
   ('prenom.nom@exemple.fr')          -- remplacez par les adresses du staff
 on conflict do nothing;
 
--- Compte d'équipe partagé par les joueuses (créé dans Authentication > Users, voir docs/INSTALLATION.md)
+-- Compte d'équipe partagé par les joueurs et joueuses (créé dans Authentication > Users, voir docs/INSTALLATION.md)
 insert into public.lecteurs (email) values
-  ('joueuses@exemple.fr')            -- même adresse que teamEmail dans config.js
+  ('equipe@exemple.fr')            -- même adresse que teamEmail dans config.js
 on conflict do nothing;
 
--- Noms de famille des joueuses autorisées à se connecter (en minuscules, sans accents ni espaces)
+-- Noms de famille des joueurs et joueuses autorisés à se connecter (en minuscules, sans accents ni espaces)
 -- Exemple : ('dupont'), ('martin')
 insert into public.joueuses (nom) values
   ('dupont'), ('martin')
 on conflict do nothing;
 
--- Pour retirer une joueuse : delete from public.joueuses where nom = 'nom';
+-- Pour retirer un joueur ou une joueuse : delete from public.joueuses where nom = 'nom';
