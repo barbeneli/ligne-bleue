@@ -1,0 +1,107 @@
+[INSTALLATION.md](https://github.com/user-attachments/files/36241111/INSTALLATION.md)
+# Installer Ligne Bleue pour votre club
+
+Comptez environ 30 minutes. Deux comptes gratuits sont nécessaires : **Supabase** (base de données et connexions) et **Netlify** (hébergement du site).
+
+Une fois en ligne :
+- **les joueuses** se connectent avec **leur nom de famille** et **le mot de passe de l'équipe**. Elles consultent tout, sans rien modifier ;
+- **le staff** se connecte avec son e-mail (mot de passe ou lien reçu par e-mail) et peut tout modifier ;
+- **sans connexion, on ne voit rien** : la protection est assurée par la base elle-même (Row Level Security) ;
+- les notes du staff restent invisibles pour les joueuses.
+
+## Fichiers à préparer
+
+| Fichier | Rôle | Va sur Netlify ? |
+|---|---|---|
+| `index.html` | l'application | oui |
+| `club.config.js` | votre club, votre saison, la liste des équipes | oui |
+| `config.js` | l'adresse et la clé publique de votre projet Supabase (à créer à partir de `config.example.js`) | oui |
+| `schema.sql` | la structure de la base et les accès | **non** : à lancer dans Supabase |
+
+> Tout fichier déposé sur Netlify est téléchargeable par n'importe qui. N'y déposez jamais de fichier `.sql`, de sauvegarde `.json` ni de liste de joueuses.
+
+## Étape 1 – Créer le projet Supabase
+
+1. Allez sur **supabase.com**, créez un compte, puis *New project*.
+2. Choisissez un nom (par exemple `ligne-bleue`), un mot de passe de base de données (notez-le), et une région proche de chez vous (par exemple *West EU (Paris)*).
+3. Attendez 1 à 2 minutes que le projet soit prêt.
+
+## Étape 2 – Créer le compte d'équipe des joueuses
+
+1. Dans Supabase : **Authentication** → **Users** → **Add user** → **Create new user**.
+2. **Email** : une adresse qui servira seulement d'identifiant, par exemple `joueuses@monclub.fr` (aucun e-mail n'y est envoyé).
+3. **Password** : le mot de passe que vous donnerez aux joueuses (au moins 10 caractères).
+4. Cochez **Auto Confirm User**, puis *Create user*.
+
+## Étape 3 – Installer la base
+
+1. Ouvrez `schema.sql` avec un éditeur de texte. Tout en bas :
+   - remplacez `prenom.nom@exemple.fr` par **les e-mails du staff** (une ligne par personne) ;
+   - remplacez `joueuses@exemple.fr` par l'e-mail du compte d'équipe de l'étape 2 ;
+   - remplacez la liste d'exemple par **les noms de famille des joueuses**, en minuscules, sans accents, espaces ni tirets (« Le Guen » devient `leguen`).
+2. Dans Supabase : **SQL Editor** → *New query* → collez tout `schema.sql` → **Run**. Message attendu : « Success ».
+
+Ne publiez pas votre version modifiée de `schema.sql` : elle contient des noms et des adresses.
+
+## Étape 4 – Relier l'application à la base
+
+1. Dans Supabase : **Project Settings** → **Data API** → copiez la **Project URL** (`https://xxxx.supabase.co`).
+2. **Project Settings** → **API Keys** → copiez la **Publishable key** (elle commence par `sb_publishable_`).
+3. Copiez `config.example.js` en `config.js` et collez ces deux valeurs, ainsi que l'e-mail du compte d'équipe.
+
+La clé *publishable* peut être publique : sans connexion, elle ne donne accès à rien. Ne copiez **jamais** la clé secrète (`sb_secret_…`) dans un fichier du site.
+
+## Étape 5 – Adapter `club.config.js`
+
+- `me` : l'identifiant de votre équipe dans la liste `teams` ;
+- `name` : le nom affiché (« Face-à-face avec … », en-tête…) ;
+- `season` : la saison affichée ;
+- `teams` : toutes les équipes du championnat (`id` en minuscules sans espace, `name`, `lg` = division `'A'` ou `'B'`, `pool` = poule `'Nord'` / `'Sud'` si besoin) ;
+- `phases` et `ffhg` : identifiants des pages FFHG (classements, pages club), utilisés pour les liens vers hockeyfrance.com et la mise à jour des données.
+
+Le fichier fourni est un exemple complet (championnat Élite féminin 2026-2027).
+
+## Étape 6 – Mettre en ligne avec Netlify
+
+1. Allez sur **app.netlify.com/drop** et créez un compte.
+2. Mettez dans un dossier **uniquement** `index.html`, `config.js` et `club.config.js`, puis glissez-déposez **ce dossier** dans la zone indiquée.
+3. Personnalisez l'adresse : *Site configuration* → *Change site name*.
+
+## Étape 7 – Autoriser la connexion du staff
+
+Dans Supabase : **Authentication** → **URL Configuration** :
+- **Site URL** : l'adresse de votre site Netlify ;
+- **Redirect URLs** : ajoutez la même adresse.
+
+## Étape 8 – Vérifier
+
+1. Ouvrez le site en navigation privée : seul l'écran de connexion s'affiche.
+2. Connectez-vous avec un nom de famille de la liste et le mot de passe d'équipe : l'application s'ouvre en lecture seule.
+3. Déconnectez-vous, puis « Connexion staff » avec votre e-mail : les boutons « Mettre à jour » et « Modifier » apparaissent.
+
+## Remplir les données
+
+La base est vide au départ. Pour la remplir :
+- **dans l'application** (staff) : boutons « Mettre à jour » des onglets Effectif et Matchs (copier-coller depuis les pages FFHG), « Corriger » sur les classements, fiche tactique, joueuses à surveiller, saisie de match… ;
+- **automatiquement** chaque semaine : voir [MISE-A-JOUR-FFHG.md](MISE-A-JOUR-FFHG.md).
+
+## Au quotidien (Supabase → SQL Editor → New query → Run)
+
+- Ajouter une joueuse : `insert into public.joueuses (nom) values ('dupont');`
+- Retirer une joueuse : `delete from public.joueuses where nom = 'dupont';`
+- Ajouter un membre du staff : `insert into public.staff (email) values ('prenom.nom@exemple.fr');`
+- Retirer un membre du staff : `delete from public.staff where email = 'prenom.nom@exemple.fr';`
+- Donner un mot de passe à un membre du staff (évite les liens par e-mail, limités à quelques envois par heure) : créez-le dans **Authentication → Users → Add user** avec **Auto Confirm User**, ou s'il existe déjà :
+  ```sql
+  update auth.users
+  set encrypted_password = extensions.crypt('SonMotDePasse', extensions.gen_salt('bf'))
+  where email = 'prenom.nom@exemple.fr';
+  ```
+- Changer le mot de passe de l'équipe : même requête avec l'e-mail du compte d'équipe. Pour déconnecter toutes les joueuses : `delete from auth.sessions where user_id = (select id from auth.users where email = 'joueuses@monclub.fr');`
+
+## Bon à savoir
+
+- **Sécurité** : la vraie protection, c'est le mot de passe de l'équipe (les noms d'un effectif sont faciles à deviner). Changez-le en début de saison ou si une joueuse quitte le club.
+- **Mise en pause** : sur l'offre gratuite, Supabase peut mettre en pause un projet inactif pendant une semaine. Si le site affiche « Impossible de charger les données », ouvrez Supabase et cliquez sur *Restore project*.
+- **Sauvegarde** : en bas du tableau de bord (staff), « Télécharger une sauvegarde ». Le fichier contient des données personnelles : gardez-le en privé.
+- **Mettre à jour l'application** : remplacez `index.html` par la nouvelle version et redéposez le dossier sur Netlify. Gardez votre `config.js` et votre `club.config.js`.
