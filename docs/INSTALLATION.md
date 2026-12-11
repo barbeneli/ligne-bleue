@@ -52,13 +52,27 @@ La clé *publishable* peut être publique : sans connexion, elle ne donne accès
 
 ## Étape 5 – Adapter `club.config.js`
 
-- `me` : l'identifiant de votre équipe dans la liste `teams` ;
-- `name` : le nom affiché (« Face-à-face avec … », en-tête…) ;
-- `season` : la saison affichée ;
-- `teams` : toutes les équipes du championnat (`id` en minuscules sans espace, `name`, `lg` = division `'A'` ou `'B'`, `pool` = poule `'Nord'` / `'Sud'` si besoin) ;
-- `phases` et `ffhg` : identifiants des pages FFHG (classements, pages club), utilisés pour les liens vers hockeyfrance.com et la mise à jour des données.
+C'est le seul fichier à modifier pour votre club. Chaque réglage y est commenté.
 
-Le fichier fourni est un exemple complet (championnat Élite féminin 2026-2027).
+| Réglage | Rôle | Exemple |
+|---|---|---|
+| `me` | identifiant de votre équipe dans `teams` | `'aigles'` |
+| `name`, `season` | nom affiché et saison | `'Les Aigles'`, `'2026-2027'` |
+| `gender` | `'f'` : joueuses, gardienne… · `'m'` : joueurs, gardien… | `'m'` |
+| `divisions` | divisions, avec poules ou conférences facultatives | `[{ id: 'U17', name: 'U17 Ligue régionale' }]` |
+| `points` | barème du classement ; `tie` pour les matchs nuls (sinon `null`) | `{ win: 2, otWin: 2, otLoss: 1, loss: 0, tie: 1 }` |
+| `periods` | nombre et durée des tiers, en minutes | `{ count: 3, minutes: 15 }` |
+| `teams` | toutes les équipes : `id`, `name`, `lg` (division), `pool` (facultatif) | |
+| `federation` | nom inséré dans « stats … », « Officiel … » | `'FFHG'` ou `'de la ligue'` |
+| `videoSite`, `videoListUrl` | site des vidéos de match (facultatif) | `'YouTube'`, `''` |
+| `standingsUrl`, `phases` | lien vers le classement officiel (facultatif) | `''` |
+| `ffhg` | FFHG uniquement : identifiants des pages club | `{}` |
+
+Deux exemples complets :
+- `club.config.js` : championnat Élite féminin FFHG, deux divisions dont une avec deux poules ;
+- `exemples/club.config.ligue-mineure.js` : ligue U17 masculine, une division, matchs nuls, tiers de 15 minutes. Copiez-le en `club.config.js` pour partir de là.
+
+Les identifiants (`id`) servent de clés dans la base : choisissez-les une fois pour toutes en début de saison.
 
 ## Étape 6 – Mettre en ligne avec Netlify
 
