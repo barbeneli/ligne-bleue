@@ -38,7 +38,7 @@ Toutes les données sont dans une seule table : `public.docs(collection text, id
 | `games` | libre (ex. `ff_2026-12-05_chambery_marseille`) | `{date:'AAAA-MM-JJ', home, away, lg:'A'/'B', hs, as (texte, vide si non joué), dec:''/'prl'/'tab', time, place, video, periods, note, src}` |
 | `standings` | `A-Nord`, `A-Sud`, `B` | `{updated, rows:[{team, pts, gp, w, otw, otl, l, gf, ga, pen}]}` (ordre du classement) |
 | `roster` | id d'équipe | `{updated, coach, pp:'buts/occasions', pk:'buts encaissés/occasions', note, players:[{num, name:'Prénom Nom', pos:'Att'/'Déf'/'Gard', born, shoots, gp, g, a, pim, pm, ppg, gaa, svp}]}` |
-| `links` | id d'équipe | `{updated, goals:[{d, o (adversaire), t:'EG'/'SUP1'/'INF1'…, s (buteuse), n, a:[passeuses]}]}` |
+| `links` | id d'équipe | `{updated, goals:[{d, o (adversaire), t:'EG'/'SUP1'/'INF1'…, s (auteur·e du but), n, a:[passes décisives]}]}` |
 | `matchev` | id de rencontre FFHG | `{date, lg, h, v, hs, vs, goals:[{t, s:'h'/'v', sit, p}], pens:[{t, s, m, p, ty}], en:[{k:'V'/'R', t, s}], src}` |
 
 Les collections remplies depuis l'application (`players`, `notes`, `shots`, `netgoals`, `boards`, `scout`, `liveev`, `livesum`, `meta`…) ne doivent pas être écrasées par la mise à jour.
