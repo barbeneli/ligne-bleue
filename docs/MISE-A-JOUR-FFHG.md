@@ -1,4 +1,3 @@
-[MISE-A-JOUR-FFHG.md](https://github.com/user-attachments/files/36241158/MISE-A-JOUR-FFHG.md)
 # Mettre à jour les données depuis le site de la FFHG
 
 Ligne Bleue ne récupère pas les données toute seule : le site est statique et n'a pas de serveur. Les données officielles (calendrier, résultats, classements, effectifs, statistiques, feuilles de match) sont importées dans la base Supabase sous forme d'un fichier SQL que le staff lance dans **SQL Editor**.
