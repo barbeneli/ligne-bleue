@@ -2,7 +2,7 @@
 
 **Application de scouting pour le hockey sur glace**, pensée pour le staff d'une équipe : connaître rapidement les équipes adverses, préparer les matchs et partager l'essentiel avec les joueuses.
 
-Conçue pour le championnat Élite féminin de la Fédération française de hockey sur glace (FFHG), elle s'adapte à n'importe quel club et championnat en modifiant un seul fichier : `club.config.js`.
+Conçue pour le championnat Élite féminin de la Fédération française de hockey sur glace (FFHG), elle s'adapte à **toute ligue mineure** (féminine ou masculine, jeunes ou seniors, une ou plusieurs divisions, avec ou sans matchs nuls, tiers de 15 ou 20 minutes…) en modifiant un seul fichier : `club.config.js`.
 
 > *English summary below.*
 
@@ -26,13 +26,13 @@ Conçue pour le championnat Élite féminin de la Fédération française de hoc
 
 | Tableau de bord | Fiche d'une équipe adverse |
 |---|---|
-| ![Tableau de bord](docs/captures/tableau-de-bord.png) | ![Fiche équipe](docs/captures/fiche-equipe.png) |
+| ![Tableau de bord](docs/Captures/tableau-de-bord.png) | ![Fiche équipe](docs/Captures/fiche-equipe.png) |
 | **Carte des tirs** | **Gardienne : où elle encaisse** |
-| ![Carte des tirs](docs/captures/carte-des-tirs.png) | ![Gardienne](docs/captures/gardienne.png) |
+| ![Carte des tirs](docs/Captures/carte-des-tirs.png) | ![Gardienne](docs/Captures/gardienne.png) |
 | **Moments clés** | **Tableau tactique** |
-| ![Moments clés](docs/captures/moments-cles.png) | ![Tableau tactique](docs/captures/tableau-tactique.png) |
+| ![Moments clés](docs/Captures/moments-cles.png) | ![Tableau tactique](docs/Captures/tableau-tactique.png) |
 
-<p align="center"><img src="docs/captures/saisie-de-match-mobile.png" alt="Saisie de match sur téléphone" width="300"><br><b>Saisie de match sur téléphone</b></p>
+<p align="center"><img src="docs/Captures/saisie-de-match-mobile.png" alt="Saisie de match sur téléphone" width="300"><br><b>Saisie de match sur téléphone</b></p>
 
 ## Technique
 
@@ -48,7 +48,7 @@ En résumé :
 1. créer un projet Supabase et y lancer `schema.sql` (après y avoir mis vos e-mails staff et les noms des joueuses) ;
 2. créer le compte d'équipe des joueuses ;
 3. copier `config.example.js` en `config.js` et y mettre l'adresse et la clé publique de votre projet ;
-4. adapter `club.config.js` à votre club et à votre championnat ;
+4. adapter `club.config.js` à votre club et à votre championnat (exemple de ligue mineure dans `exemples/`) ;
 5. déposer `index.html`, `config.js` et `club.config.js` sur Netlify.
 
 ## Données
@@ -77,6 +77,6 @@ Les propositions sont les bienvenues : ouvrez une *issue* pour signaler un probl
 
 **Ligne Bleue** is an ice hockey scouting web app for coaching staff: opponent profiles, standings, players to watch, shot maps, goalie scoring zones, key moments, discipline, a tactical whiteboard, printable match sheets, and live or replay game tracking (shots, goals, penalties, face-offs).
 
-It is a single static HTML page backed by Supabase (database, authentication, row-level security, realtime). It was built for the French women's Élite league (FFHG) and can be adapted to any club by editing `club.config.js`. See `docs/INSTALLATION.md` (in French).
+It is a single static HTML page backed by Supabase (database, authentication, row-level security, realtime). It was built for the French women's Élite league (FFHG) and can be adapted to any minor league (women's or men's, youth or senior, divisions/pools, points system and ties, period length) by editing `club.config.js`. See `docs/INSTALLATION.md` (in French).
 
 The repository contains no player or club data. Licensed under **AGPL-3.0**.
