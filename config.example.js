@@ -5,6 +5,6 @@ window.LB_CONFIG = {
   url: "https://VOTRE-PROJET.supabase.co",
   // Supabase > Project Settings > API Keys > Publishable key (commence par sb_publishable_)
   anonKey: "sb_publishable_VOTRE_CLE",
-  // e-mail du compte d'équipe partagé par les joueuses (Authentication > Users)
-  teamEmail: "joueuses@exemple.fr"
+  // e-mail du compte d'équipe partagé (joueurs et joueuses) (Authentication > Users)
+  teamEmail: "equipe@exemple.fr"
 };
