@@ -1,5 +1,15 @@
 # Historique des versions
 
+## 3.2 – 11 décembre 2026
+L'application s'adapte à toute ligue mineure, uniquement par `club.config.js` :
+- textes au féminin ou au masculin (`gender`) ;
+- divisions, poules ou conférences (`divisions`) ;
+- barème de points, matchs nuls compris (`points`) ;
+- nombre et durée des tiers (`periods`) : Moments clés, saisie de match et fiche s'adaptent ;
+- nom de la fédération ou de la ligue, site vidéo et liens officiels facultatifs.
+
+Un exemple de ligue mineure masculine est fourni dans `exemples/`.
+
 ## 3.1 – 11 décembre 2026
 Première publication open source (licence AGPL-3.0).
 
