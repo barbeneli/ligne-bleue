@@ -20,6 +20,20 @@ Conçue pour le championnat Élite féminin de la Fédération française de hoc
 - **Accès privé** : les joueuses se connectent avec leur nom de famille et un mot de passe d'équipe (lecture seule) ; le staff avec son e-mail. Sans connexion, la base ne renvoie aucune donnée.
 - Sauvegarde / restauration, présence en temps réel, interface mobile.
 
+## Captures d'écran
+
+*Données de démonstration : équipes et joueuses fictives.*
+
+| Tableau de bord | Fiche d'une équipe adverse |
+|---|---|
+| ![Tableau de bord](docs/captures/tableau-de-bord.png) | ![Fiche équipe](docs/captures/fiche-equipe.png) |
+| **Carte des tirs** | **Gardienne : où elle encaisse** |
+| ![Carte des tirs](docs/captures/carte-des-tirs.png) | ![Gardienne](docs/captures/gardienne.png) |
+| **Moments clés** | **Tableau tactique** |
+| ![Moments clés](docs/captures/moments-cles.png) | ![Tableau tactique](docs/captures/tableau-tactique.png) |
+
+<p align="center"><img src="docs/captures/saisie-de-match-mobile.png" alt="Saisie de match sur téléphone" width="300"><br><b>Saisie de match sur téléphone</b></p>
+
 ## Technique
 
 - Une seule page HTML (`index.html`), sans compilation : HTML, CSS et JavaScript.
