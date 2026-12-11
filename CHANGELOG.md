@@ -1,5 +1,14 @@
 # Historique des versions
 
+## 3.3 – 11 décembre 2026
+Import depuis un tableur, pour les ligues sans site fédéral exploitable :
+- calendrier et résultats, effectifs, équipes ;
+- copier-coller depuis Excel, LibreOffice ou Google Sheets, ou fichier CSV (séparateur `;`, `,` ou tabulation, encodage UTF-8 ou Windows) ;
+- en-têtes reconnus en français ou en anglais, dates au format `2026-10-03`, `03/10/2026` ou `3 octobre 2026`, scores `4-2`, `3-2 prol.`, `2-1 t.a.b.` ;
+- aperçu avant enregistrement, lignes ignorées expliquées, équipes inconnues créées automatiquement ;
+- les matchs déjà présents sont mis à jour sans perdre notes, tirs ni scores par tiers ;
+- modèles CSV téléchargeables dans l'application et dans `exemples/`.
+
 ## 3.2 – 11 décembre 2026
 L'application s'adapte à toute ligue mineure, uniquement par `club.config.js` :
 - textes au féminin ou au masculin (`gender`) ;
