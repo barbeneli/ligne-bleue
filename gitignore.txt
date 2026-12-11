@@ -1,0 +1,15 @@
+# Configuration propre à chaque club (adresse Supabase, e-mail du compte d'équipe)
+config.js
+
+# Données : effectifs, années de naissance, notes du staff… ne jamais publier
+*.sql
+!schema.sql
+*.json
+!package.json
+sauvegardes/
+donnees/
+*.csv
+
+# Fichiers système
+.DS_Store
+Thumbs.db

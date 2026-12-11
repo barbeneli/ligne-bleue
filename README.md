@@ -1,0 +1,68 @@
+# Ligne Bleue
+
+**Application de scouting pour le hockey sur glace**, pensée pour le staff d'une équipe : connaître rapidement les équipes adverses, préparer les matchs et partager l'essentiel avec les joueuses.
+
+Conçue pour le championnat Élite féminin de la Fédération française de hockey sur glace (FFHG), elle s'adapte à n'importe quel club et championnat en modifiant un seul fichier : `club.config.js`.
+
+> *English summary below.*
+
+## Ce que fait l'application
+
+- **Tableau de bord** : prochain adversaire, classements, derniers résultats (filtre par division), joueuses adverses à surveiller avec suggestions automatiques.
+- **Fiche de chaque équipe** :
+  - **Aperçu** : chiffres clés, moyenne d'âge, face-à-face avec votre équipe ;
+  - **Effectif**, **Lignes probables** (déduites des buts et passes), **Matchs** (avec liens vidéo) ;
+  - **Carte des tirs** et **Gardienne** (zones de la cage où elle encaisse) ;
+  - **Moments clés** (buts par tiers, fins de tiers, gardienne sortie) et **Discipline** (pénalités par type et par joueuse) ;
+  - **Tactique** : fiche tactique, tableau tactique (symboles de coaching, rôles F1-F3 / D1-D2 / G, X et O, situations PP / PK / EV / SH / EN), notes privées du staff ;
+  - **Fiche de match** : texte à copier ou fiche A4 à imprimer / enregistrer en PDF.
+- **Saisie de match**, en direct ou en replay : tirs, buts, pénalités, engagements (par joueuse), puis « Fin de match » qui transfère les données dans le calendrier.
+- **Accès privé** : les joueuses se connectent avec leur nom de famille et un mot de passe d'équipe (lecture seule) ; le staff avec son e-mail. Sans connexion, la base ne renvoie aucune donnée.
+- Sauvegarde / restauration, présence en temps réel, interface mobile.
+
+## Technique
+
+- Une seule page HTML (`index.html`), sans compilation : HTML, CSS et JavaScript.
+- Base de données et connexions : [Supabase](https://supabase.com) (offre gratuite suffisante), avec règles d'accès au niveau de la base (Row Level Security).
+- Hébergement statique : [Netlify](https://www.netlify.com), GitHub Pages ou tout hébergeur de fichiers.
+
+## Installation
+
+Comptez environ 30 minutes, sans connaissances techniques particulières. Suivez **[docs/INSTALLATION.md](docs/INSTALLATION.md)**.
+
+En résumé :
+1. créer un projet Supabase et y lancer `schema.sql` (après y avoir mis vos e-mails staff et les noms des joueuses) ;
+2. créer le compte d'équipe des joueuses ;
+3. copier `config.example.js` en `config.js` et y mettre l'adresse et la clé publique de votre projet ;
+4. adapter `club.config.js` à votre club et à votre championnat ;
+5. déposer `index.html`, `config.js` et `club.config.js` sur Netlify.
+
+## Données
+
+Le dépôt **ne contient aucune donnée** de joueuse ou de club. Chaque club alimente sa propre base :
+- à la main, avec les boutons « Mettre à jour » de l'application (coller un effectif ou un calendrier) ;
+- ou automatiquement chaque semaine, à partir des pages publiques de la FFHG (voir [docs/MISE-A-JOUR-FFHG.md](docs/MISE-A-JOUR-FFHG.md)).
+
+Les données publiées par la FFHG restent la propriété de leurs auteurs : ne les ajoutez pas à ce dépôt. Les effectifs comprennent souvent des **mineures** : gardez votre site privé et ne publiez jamais vos fichiers `.sql` de données ou vos sauvegardes.
+
+## Licence
+
+[GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0).
+
+Vous pouvez utiliser, modifier et redistribuer l'application. Si vous mettez en ligne une version modifiée, vous devez en publier le code source sous la même licence.
+
+Copyright (C) 2026 Barbara Ridel et les contributrices et contributeurs de Ligne Bleue.
+
+## Contribuer
+
+Les propositions sont les bienvenues : ouvrez une *issue* pour signaler un problème ou proposer une idée, ou une *pull request* avec vos modifications. Pensez à mettre à jour `CHANGELOG.md` et le numéro `APP_VERSION` dans `index.html`.
+
+---
+
+## English summary
+
+**Ligne Bleue** is an ice hockey scouting web app for coaching staff: opponent profiles, standings, players to watch, shot maps, goalie scoring zones, key moments, discipline, a tactical whiteboard, printable match sheets, and live or replay game tracking (shots, goals, penalties, face-offs).
+
+It is a single static HTML page backed by Supabase (database, authentication, row-level security, realtime). It was built for the French women's Élite league (FFHG) and can be adapted to any club by editing `club.config.js`. See `docs/INSTALLATION.md` (in French).
+
+The repository contains no player or club data. Licensed under **AGPL-3.0**.
