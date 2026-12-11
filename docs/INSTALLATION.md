@@ -95,8 +95,9 @@ Dans Supabase : **Authentication** → **URL Configuration** :
 ## Remplir les données
 
 La base est vide au départ. Pour la remplir :
-- **dans l'application** (staff) : boutons « Mettre à jour » des onglets Effectif et Matchs (copier-coller depuis les pages FFHG), « Corriger » sur les classements, fiche tactique, joueurs et joueuses à surveiller, saisie de match… ;
-- **automatiquement** chaque semaine : voir [MISE-A-JOUR-FFHG.md](MISE-A-JOUR-FFHG.md).
+- **depuis un tableur** (toutes ligues) : carte « Importer depuis un tableur » du tableau de bord, ou bouton « Importer un tableur » des onglets Effectif et Matchs. Voir [IMPORT-TABLEUR.md](IMPORT-TABLEUR.md) ;
+- **dans l'application** (staff) : « + Ajouter » et « Modifier » sur les matchs, les équipes et les effectifs, « Corriger » sur les classements, fiche tactique, joueurs et joueuses à surveiller, saisie de match… ;
+- **FFHG uniquement** : boutons « Mettre à jour » des onglets Effectif et Matchs (copier-coller depuis les pages FFHG), ou mise à jour automatique chaque semaine : voir [MISE-A-JOUR-FFHG.md](MISE-A-JOUR-FFHG.md).
 
 ## Au quotidien (Supabase → SQL Editor → New query → Run)
 
