@@ -8,6 +8,20 @@ Une fois en ligne :
 - **sans connexion, on ne voit rien** : la protection est assurée par la base elle-même (Row Level Security) ;
 - les notes du staff restent invisibles pour l'équipe.
 
+## Étape 0 – Télécharger les fichiers
+
+1. Sur la page GitHub du projet, cliquez sur le bouton vert **Code**, puis **Download ZIP**.
+2. Décompressez le fichier téléchargé (double-clic sur Mac, clic droit → *Extraire tout* sur Windows). Vous obtenez un dossier `ligne-bleue-main`.
+
+### Modifier un fichier : avec quel logiciel ?
+
+Les fichiers `.js` et `.sql` sont du texte brut. Ouvrez-les avec un **éditeur de texte**, jamais avec Word :
+- **Windows** : clic droit sur le fichier → *Ouvrir avec* → **Bloc-notes** ;
+- **Mac** : clic droit → *Ouvrir avec* → **TextEdit**, puis menu *Format* → **Convertir au format texte** si la barre de mise en forme apparaît ;
+- ou, plus confortable, **Visual Studio Code** (gratuit), qui colore le texte et signale les erreurs de frappe.
+
+Pour que les noms de fichiers soient exacts, affichez les extensions : sur Windows, dans l'Explorateur, menu *Affichage* → cochez **Extensions de noms de fichiers**. Sinon un fichier peut s'appeler en réalité `config.js.txt` et l'application ne le trouvera pas.
+
 ## Fichiers à préparer
 
 | Fichier | Rôle | Va sur Netlify ? |
@@ -46,7 +60,14 @@ Ne publiez pas votre version modifiée de `schema.sql` : elle contient des noms 
 
 1. Dans Supabase : **Project Settings** → **Data API** → copiez la **Project URL** (`https://xxxx.supabase.co`).
 2. **Project Settings** → **API Keys** → copiez la **Publishable key** (elle commence par `sb_publishable_`).
-3. Copiez `config.example.js` en `config.js` et collez ces deux valeurs, ainsi que l'e-mail du compte d'équipe.
+3. Faites une copie de `config.example.js` (copier-coller dans le même dossier), renommez la copie exactement `config.js`, et ouvrez-la avec votre éditeur de texte.
+4. Remplacez les trois valeurs **entre les guillemets**, sans effacer les guillemets ni les virgules :
+   ```js
+   url: "https://abcdefgh.supabase.co",
+   anonKey: "sb_publishable_…",
+   teamEmail: "equipe@monclub.fr"
+   ```
+   `teamEmail` est l'e-mail du compte d'équipe de l'étape 2. Enregistrez.
 
 La clé *publishable* peut être publique : sans connexion, elle ne donne accès à rien. Ne copiez **jamais** la clé secrète (`sb_secret_…`) dans un fichier du site.
 
@@ -72,13 +93,17 @@ Deux exemples complets :
 - `club.config.js` : championnat Élite féminin FFHG, deux divisions dont une avec deux poules ;
 - `exemples/club.config.ligue-mineure.js` : ligue U17 masculine, une division, matchs nuls, tiers de 15 minutes. Copiez-le en `club.config.js` pour partir de là.
 
-Les identifiants (`id`) servent de clés dans la base : choisissez-les une fois pour toutes en début de saison.
+Les identifiants (`id`) servent de clés dans la base : choisissez-les une fois pour toutes en début de saison. Écrivez les noms d'équipes (`name`) tels qu'ils apparaîtront dans vos tableurs : l'import les reconnaît par leur nom.
+
+**Attention à la ponctuation.** Chaque valeur texte est entre apostrophes (`'Les Aigles'`), chaque ligne se termine par une virgule, et chaque accolade `{` a sa fermeture `}`. Pour un nom qui contient une apostrophe, mettez des guillemets : `name: "L'Isle-d'Abeau"`. Une erreur de frappe affiche un bandeau rouge en haut du site : relisez alors le fichier, ou ouvrez-le dans Visual Studio Code, qui souligne l'erreur.
 
 ## Étape 6 – Mettre en ligne avec Netlify
 
 1. Allez sur **app.netlify.com/drop** et créez un compte.
 2. Mettez dans un dossier **uniquement** `index.html`, `config.js` et `club.config.js`, puis glissez-déposez **ce dossier** dans la zone indiquée.
-3. Personnalisez l'adresse : *Site configuration* → *Change site name*.
+3. Netlify vous donne une adresse du type `https://nom-au-hasard.netlify.app`. Personnalisez-la : *Site configuration* → *Change site name*.
+
+Pour **remplacer** des fichiers plus tard, ne repassez pas par app.netlify.com/drop, qui créerait un second site. Ouvrez votre site dans Netlify → onglet **Deploys**, puis glissez le dossier dans la zone en bas de la page.
 
 ## Étape 7 – Autoriser la connexion du staff
 
@@ -90,7 +115,18 @@ Dans Supabase : **Authentication** → **URL Configuration** :
 
 1. Ouvrez le site en navigation privée : seul l'écran de connexion s'affiche.
 2. Connectez-vous avec un nom de famille de la liste et le mot de passe d'équipe : l'application s'ouvre en lecture seule.
-3. Déconnectez-vous, puis « Connexion staff » avec votre e-mail : les boutons « Mettre à jour » et « Modifier » apparaissent.
+3. Déconnectez-vous, puis « Connexion staff » : saisissez votre e-mail, laissez le mot de passe vide, et cliquez sur le lien reçu par e-mail (pensez aux courriers indésirables). Les boutons « Modifier » et « Importer » apparaissent. Pour vous connecter ensuite avec un mot de passe plutôt qu'un lien, voir « Au quotidien » ci-dessous.
+
+### Si quelque chose ne marche pas
+
+| Ce que vous voyez | Cause probable |
+|---|---|
+| Bandeau rouge « club.config.js… » | erreur de frappe dans `club.config.js`, ou fichier absent du dossier déposé sur Netlify |
+| « Base de données indisponible : vérifiez config.js » | `config.js` absent, mal nommé (`config.js.txt`) ou valeurs mal recopiées |
+| « Impossible de charger les données » | projet Supabase en pause (voir « Bon à savoir ») ou `schema.sql` non lancé |
+| Nom de famille refusé | le nom n'est pas dans la liste de l'étape 3, ou y est écrit avec un accent ou un espace |
+| Le lien staff mène à une page d'erreur | étape 7 oubliée, ou adresse du site mal recopiée |
+| « Mot de passe accepté, mais le compte … n'est ni dans la liste… » | l'e-mail n'est pas écrit à l'identique dans `schema.sql` (étape 3) : corrigez-le et relancez `schema.sql` |
 
 ## Remplir les données
 
@@ -118,4 +154,4 @@ La base est vide au départ. Pour la remplir :
 - **Sécurité** : la vraie protection, c'est le mot de passe de l'équipe (les noms d'un effectif sont faciles à deviner). Changez-le en début de saison ou si quelqu'un quitte le club.
 - **Mise en pause** : sur l'offre gratuite, Supabase peut mettre en pause un projet inactif pendant une semaine. Si le site affiche « Impossible de charger les données », ouvrez Supabase et cliquez sur *Restore project*.
 - **Sauvegarde** : en bas du tableau de bord (staff), « Télécharger une sauvegarde ». Le fichier contient des données personnelles : gardez-le en privé.
-- **Mettre à jour l'application** : remplacez `index.html` par la nouvelle version et redéposez le dossier sur Netlify. Gardez votre `config.js` et votre `club.config.js`.
+- **Mettre à jour l'application** : téléchargez la nouvelle version sur GitHub, remplacez seulement `index.html` dans votre dossier, et redéposez le dossier dans l'onglet **Deploys** de votre site Netlify. Gardez votre `config.js` et votre `club.config.js`.
