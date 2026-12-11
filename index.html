@@ -265,6 +265,7 @@ td a{color:inherit;font-weight:600;text-decoration:underline;text-decoration-col
 <script>
 {
 const CLUB=window.CLUB||{};
+if(!window.CLUB||!(window.CLUB.teams||[]).length){const w=()=>document.body.insertAdjacentHTML('afterbegin','<div role="alert" style="background:#b71c1c;color:#fff;padding:12px 16px;font:16px/1.4 sans-serif">Le fichier <b>club.config.js</b> est absent, vide ou contient une erreur de frappe (virgule, apostrophe ou accolade manquante). Vérifiez-le, puis redéposez le dossier sur Netlify.</div>');document.readyState==='loading'?document.addEventListener('DOMContentLoaded',w):w()}
 const TEAMS=CLUB.teams||[];
 const DIVS=(CLUB.divisions&&CLUB.divisions.length)?CLUB.divisions:[{id:'A',name:'Championnat'}];
 const divName=lg=>{const d=DIVS.find(x=>x.id===lg);return d?d.name:(lg?String(lg):'')};
@@ -1126,7 +1127,7 @@ route();
   let staff=false,lect=false,rerr='';if(u){const {data:role,error:re}=await sb.rpc('mon_role');if(re)rerr=re.message;staff=role==='staff';lect=role==='lecteur'}
   canW=staff;AUTHED=staff||lect;let nm='';try{nm=localStorage.getItem('lb_nom')||''}catch(e){}
   uname=staff?(u.email||'').split('@')[0]:nm;
-  if(u&&!AUTHED&&rerr){await sb.auth.signOut();statusMsg='Mot de passe accepté, mais la base doit être mise à jour : lancez correctif.sql dans Supabase (SQL Editor). Détail : '+rerr;render();return}
+  if(u&&!AUTHED&&rerr){await sb.auth.signOut();statusMsg='Mot de passe accepté, mais la base doit être mise à jour : relancez schema.sql dans Supabase (SQL Editor). Détail : '+rerr;render();return}
   if(u&&!AUTHED){await sb.auth.signOut();statusMsg='Mot de passe accepté, mais le compte '+(u.email||'')+' n\'est ni dans la liste « lecteurs » ni dans « staff » de schema.sql : vérifiez que l\'e-mail y est identique, puis relancez schema.sql.';render();return}
   document.body.classList.toggle('ro',!canW);const b=$('#loginBtn');b.textContent='Déconnexion'+(uname?' ('+uname+')':'');
   if(AUTHED){statusMsg='';await loadAll();startRT();startPres(u,staff)}else{stopPres();for(const k in H)CACHE[k].clear();for(const k in H)push(k);render()}}
