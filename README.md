@@ -18,6 +18,7 @@ Conçue pour le championnat Élite féminin de la Fédération française de hoc
   - **Fiche de match** : texte à copier ou fiche A4 à imprimer / enregistrer en PDF.
 - **Saisie de match**, en direct ou en replay : tirs, buts, pénalités, engagements (par joueur ou joueuse), puis « Fin de match » qui transfère les données dans le calendrier.
 - **Accès privé** : les joueurs et joueuses se connectent avec leur nom de famille et un mot de passe d'équipe (lecture seule) ; le staff avec son e-mail. Sans connexion, la base ne renvoie aucune donnée.
+- **Import depuis un tableur** (Excel, LibreOffice, Google Sheets ou CSV) : calendrier, résultats, effectifs et équipes, avec aperçu avant enregistrement. Aucune fédération particulière n'est nécessaire.
 - Sauvegarde / restauration, présence en temps réel, interface mobile.
 
 ## Captures d'écran
@@ -54,8 +55,9 @@ En résumé :
 ## Données
 
 Le dépôt **ne contient aucune donnée** de joueur, de joueuse ou de club. Chaque club alimente sa propre base :
-- à la main, avec les boutons « Mettre à jour » de l'application (coller un effectif ou un calendrier) ;
-- ou automatiquement chaque semaine, à partir des pages publiques de la FFHG (voir [docs/MISE-A-JOUR-FFHG.md](docs/MISE-A-JOUR-FFHG.md)).
+- **depuis un tableur**, pour n'importe quelle ligue : collez un tableau ou choisissez un fichier CSV (voir [docs/IMPORT-TABLEUR.md](docs/IMPORT-TABLEUR.md) et les modèles dans `exemples/`) ;
+- à la main, avec les boutons « Modifier » et « + Ajouter » de l'application ;
+- pour la FFHG : boutons « Mettre à jour » (coller une page FFHG) ou mise à jour automatique chaque semaine à partir de ses pages publiques (voir [docs/MISE-A-JOUR-FFHG.md](docs/MISE-A-JOUR-FFHG.md)).
 
 Les données publiées par la FFHG restent la propriété de leurs auteurs : ne les ajoutez pas à ce dépôt. Les effectifs comprennent souvent des **mineurs** : gardez votre site privé et ne publiez jamais vos fichiers `.sql` de données ou vos sauvegardes.
 
@@ -77,6 +79,6 @@ Les propositions sont les bienvenues : ouvrez une *issue* pour signaler un probl
 
 **Ligne Bleue** is an ice hockey scouting web app for coaching staff: opponent profiles, standings, players to watch, shot maps, goalie scoring zones, key moments, discipline, a tactical whiteboard, printable match sheets, and live or replay game tracking (shots, goals, penalties, face-offs).
 
-It is a single static HTML page backed by Supabase (database, authentication, row-level security, realtime). It was built for the French women's Élite league (FFHG) and can be adapted to any minor league (women's or men's, youth or senior, divisions/pools, points system and ties, period length) by editing `club.config.js`. See `docs/INSTALLATION.md` (in French).
+It is a single static HTML page backed by Supabase (database, authentication, row-level security, realtime). It was built for the French women's Élite league (FFHG) and can be adapted to any minor league (women's or men's, youth or senior, divisions/pools, points system and ties, period length) by editing `club.config.js`. Schedules, results, rosters and teams can be imported from any spreadsheet (Excel, LibreOffice, Google Sheets or CSV), so no specific federation is required. See `docs/INSTALLATION.md` (in French).
 
 The repository contains no player or club data. Licensed under **AGPL-3.0**.
