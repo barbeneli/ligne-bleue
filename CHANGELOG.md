@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 3.4 – 18 décembre 2026
+Interface revue :
+- cartes et chiffres clés en clair, tableaux plus lisibles, noms d'équipes sans soulignement ;
+- fiche équipe : onglets regroupés sur une seule ligne (Aperçu, Effectif, Matchs, Analyse, Tactique, Fiche de match), avec sous-onglets ;
+- téléphone et tablette : en-tête compact et barre de navigation en bas (Accueil, Équipes, Saisie, Compte) ;
+- thème clair, sombre ou automatique ;
+- légende des niveaux de menace en haut de la liste des équipes.
+
 ## 3.3 – 11 décembre 2026
 Import depuis un tableur, pour les ligues sans site fédéral exploitable :
 - calendrier et résultats, effectifs, équipes ;
