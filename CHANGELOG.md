@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 3.6 – 18 décembre 2026
+- **Saisie hors connexion** : sans réseau (patinoire mal couverte), les actions sont gardées sur le téléphone et envoyées automatiquement au retour du réseau. Un indicateur « en attente » s'affiche en haut de l'écran. Ne fermez pas la page tant qu'il reste des actions en attente.
+- **Tireur ou tireuse** (facultatif) sur les tirs et buts de votre équipe pendant la saisie ; Analyse › Carte des tirs : tableau par tireur ou tireuse (tirs, buts, réussite, part depuis l'enclave) et filtre.
+- **Ligne prioritaire des engagements** modifiable depuis la saisie de match (« Modifier la ligne prioritaire »), pour tout le staff ; `faceoffPriority` sert de valeur de départ.
+
 ## 3.5 – 18 décembre 2026
 - **Coupe** (facultatif, réglage `cup` de `club.config.js`) : carte au tableau de bord (tours, résultats, parcours de votre équipe), filtre « Coupe » dans les résultats et la saisie de match, badge dans les matchs et les face-à-face, compétition et tour dans le formulaire de match. Les matchs de coupe ne comptent ni dans les classements ni dans les statistiques de championnat.
 - **Saisie de match** : tirs et buts des deux équipes placés sur la patinoire ; chaque but se place ensuite dans la cage (gardien ou gardienne de l'équipe qui encaisse) ; les cartes ne montrent que le tiers en cours, avec un bouton « Valider le tiers » ; plus de saisie des pénalités (les pénalités officielles viennent des feuilles de match).
