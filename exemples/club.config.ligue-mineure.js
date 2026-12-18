@@ -21,5 +21,9 @@ window.CLUB = {
   videoListUrl: '',
   standingsUrl: '',
   phases: {},
+  // Coupe (facultatif) : par exemple { name: 'Coupe régionale', short: 'Coupe', rounds: ['Quarts', 'Demies', 'Finale'] }
+  cup: null,
+  // Joueurs proposés en premier, surlignés, à l'engagement (saisie de match) : noms comme dans l'effectif.
+  faceoffPriority: [],
   ffhg: {}
 };
