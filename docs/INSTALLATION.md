@@ -87,6 +87,8 @@ C'est le seul fichier à modifier pour votre club. Chaque réglage y est comment
 | `federation` | nom inséré dans « stats … », « Officiel … » | `'FFHG'` ou `'de la ligue'` |
 | `videoSite`, `videoListUrl` | site des vidéos de match (facultatif) | `'YouTube'`, `''` |
 | `standingsUrl`, `phases` | lien vers le classement officiel (facultatif) | `''` |
+| `cup` | une coupe à suivre à part (facultatif) : nom, abréviation, tours | `{ name: 'Coupe régionale', short: 'Coupe' }` ou `null` |
+| `faceoffPriority` | joueurs ou joueuses proposés en premier à l'engagement (saisie de match) | `['Camille Exemple']` |
 | `ffhg` | FFHG uniquement : identifiants des pages club | `{}` |
 
 Deux exemples complets :
