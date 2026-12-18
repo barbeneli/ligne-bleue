@@ -29,6 +29,7 @@ Pour que les noms de fichiers soient exacts, affichez les extensions : sur Windo
 | `index.html` | l'application | oui |
 | `club.config.js` | votre club, votre saison, la liste des équipes | oui |
 | `config.js` | l'adresse et la clé publique de votre projet Supabase (à créer à partir de `config.example.js`) | oui |
+| `_headers` | en-têtes de sécurité du site (à ne pas modifier) | oui |
 | `schema.sql` | la structure de la base et les accès | **non** : à lancer dans Supabase |
 
 > Tout fichier déposé sur Netlify est téléchargeable par n'importe qui. N'y déposez jamais de fichier `.sql`, de sauvegarde `.json` ni de liste de noms.
@@ -102,12 +103,15 @@ Les identifiants (`id`) servent de clés dans la base : choisissez-les une fois 
 ## Étape 6 – Mettre en ligne avec Netlify
 
 1. Allez sur **app.netlify.com/drop** et créez un compte.
-2. Mettez dans un dossier **uniquement** `index.html`, `config.js` et `club.config.js`, puis glissez-déposez **ce dossier** dans la zone indiquée.
+2. Mettez dans un dossier **uniquement** `index.html`, `config.js`, `club.config.js` et `_headers` (en-têtes de sécurité : protection contre l'affichage du site dans une autre page et contre les scripts étrangers), puis glissez-déposez **ce dossier** dans la zone indiquée.
 3. Netlify vous donne une adresse du type `https://nom-au-hasard.netlify.app`. Personnalisez-la : *Site configuration* → *Change site name*.
 
 Pour **remplacer** des fichiers plus tard, ne repassez pas par app.netlify.com/drop, qui créerait un second site. Ouvrez votre site dans Netlify → onglet **Deploys**, puis glissez le dossier dans la zone en bas de la page.
 
 ## Étape 7 – Autoriser la connexion du staff
+
+Dans Supabase : **Authentication** → **Sign In / Providers** → désactivez **Allow new users to sign up**. Ainsi, personne ne peut se créer de compte : seuls le compte d'équipe et les comptes staff que vous ajoutez existent.
+
 
 Dans Supabase : **Authentication** → **URL Configuration** :
 - **Site URL** : l'adresse de votre site Netlify ;
