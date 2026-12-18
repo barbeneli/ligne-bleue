@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 3.5 – 18 décembre 2026
+- **Coupe** (facultatif, réglage `cup` de `club.config.js`) : carte au tableau de bord (tours, résultats, parcours de votre équipe), filtre « Coupe » dans les résultats et la saisie de match, badge dans les matchs et les face-à-face, compétition et tour dans le formulaire de match. Les matchs de coupe ne comptent ni dans les classements ni dans les statistiques de championnat.
+- **Saisie de match** : tirs et buts des deux équipes placés sur la patinoire ; chaque but se place ensuite dans la cage (gardien ou gardienne de l'équipe qui encaisse) ; les cartes ne montrent que le tiers en cours, avec un bouton « Valider le tiers » ; plus de saisie des pénalités (les pénalités officielles viennent des feuilles de match).
+- **Engagements** : ligne prioritaire de joueurs ou joueuses, surlignée (réglage `faceoffPriority`) ; nouvel onglet Analyse › Engagements (par joueur ou joueuse, par match, par tiers et par zone).
+- **Analyse** : filtre par match et par tiers sur la carte des tirs et l'onglet gardien(ne).
+- **Tableau de bord** : suggestions visibles seulement en mode « Mettre à jour » ; colonnes rééquilibrées.
+
 ## 3.4 – 18 décembre 2026
 Interface revue :
 - cartes et chiffres clés en clair, tableaux plus lisibles, noms d'équipes sans soulignement ;

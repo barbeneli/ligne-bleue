@@ -53,5 +53,11 @@ window.CLUB = {
   standingsUrl: 'https://www.hockeyfrance.com/competitions/championnats-seniors/feminines/elite/saison-reguliere/classement-feminin-elite/?phase={phase}',
   phases: { A: 726, B: 736 },
   // FFHG uniquement : pour chaque id, [club_e, equipe_id] de la page club (aide à l'import par copier-coller)
+  // Coupe (facultatif) : retirez ce bloc si votre équipe ne joue pas de coupe.
+  // rounds : noms des tours, dans l'ordre (facultatif).
+  cup: { name: 'Coupe de France', short: 'CDF', rounds: ['1er tour', 'Quarts de finale', 'Demi-finales', 'Finale'] },
+  // Joueuses proposées en premier, surlignées, à l'engagement (saisie de match).
+  // Écrivez les noms comme dans l'effectif (« Prénom Nom »). Liste vide = pas de ligne prioritaire.
+  faceoffPriority: [],
   ffhg: {villard:[82008,3459],amiens:[22001,110],amiens2:[22001,3417],anglet:[72001,1922],bordeaux:[72003,1666],brest:[53001,2683],cergy:[11013,500],chambery:[82004,1781],colmar:[42001,3094],dunkerque:[31002,1647],evry:[11025,228],grenoble:[82007,328],lyon:[82015,1588],marseille2:[93019,1565],marseille:[93019,1545],metz:[41008,3145],meudon:[11019,2868],montpellier:[91003,1663],mulhouse:[42002,3099],nantes:[52005,1586],neuilly:[11015,583],toulouse:[73002,3531],tours:[24007,1595]}
 };

@@ -12,12 +12,13 @@ Conçue pour le championnat Élite féminin de la Fédération française de hoc
 - **Fiche de chaque équipe** :
   - **Aperçu** : chiffres clés, moyenne d'âge, face-à-face avec votre équipe ;
   - **Effectif**, **Lignes probables** (déduites des buts et passes), **Matchs** (avec liens vidéo) ;
-  - **Carte des tirs** et **Gardien(ne)** (zones de la cage où il ou elle encaisse) ;
-  - **Moments clés** (buts par tiers, fins de tiers, gardien(ne) sorti(e)) et **Discipline** (pénalités par type et par joueur ou joueuse) ;
+  - **Analyse** : **Carte des tirs** et **Gardien(ne)** (zones de la cage où il ou elle encaisse), filtrables par match et par tiers ;
+  - **Moments clés** (buts par tiers, fins de tiers, gardien(ne) sorti(e)), **Discipline** (pénalités par type et par joueur ou joueuse) et **Engagements** (par joueur ou joueuse, match, tiers et zone) ;
   - **Tactique** : fiche tactique, tableau tactique (symboles de coaching, rôles F1-F3 / D1-D2 / G, X et O, situations PP / PK / EV / SH / EN), notes privées du staff ;
   - **Fiche de match** : texte à copier ou fiche A4 à imprimer / enregistrer en PDF.
-- **Saisie de match**, en direct ou en replay : tirs, buts, pénalités, engagements (par joueur ou joueuse), puis « Fin de match » qui transfère les données dans le calendrier.
 - **Accès privé** : les joueurs et joueuses se connectent avec leur nom de famille et un mot de passe d'équipe (lecture seule) ; le staff avec son e-mail. Sans connexion, la base ne renvoie aucune donnée.
+- **Saisie de match** en direct ou sur replay : tirs et buts placés sur la patinoire, buts dans la cage, engagements (joueur ou joueuse, zone), validation tiers par tiers, transfert automatique en fin de match.
+- **Coupe** (facultatif) : suivie à part, sans fausser les classements.
 - **Import depuis un tableur** (Excel, LibreOffice, Google Sheets ou CSV) : calendrier, résultats, effectifs et équipes, avec aperçu avant enregistrement. Aucune fédération particulière n'est nécessaire.
 - Sauvegarde / restauration, présence en temps réel, interface mobile.
 
