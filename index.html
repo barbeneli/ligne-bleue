@@ -226,6 +226,54 @@ td a{color:inherit;font-weight:600;text-decoration:underline;text-decoration-col
 @media(max-width:600px){.hm{display:none}.om{display:block;font-size:13px;font-weight:400}.eff td,.eff th{padding:8px 4px}}
 .logo{display:block;width:46px;height:46px;flex:none;filter:drop-shadow(0 3px 0 #000)}
 .tv{display:inline-block;white-space:nowrap;font-weight:700;font-size:13px;color:#fff!important;background:var(--red);padding:3px 9px;border-radius:99px;text-decoration:none}.tv:hover{filter:brightness(1.1)}
+
+/* ---- 3.2 : passe visuelle ---- */
+[hidden]{display:none!important}
+.card{border-top:1px solid var(--line);border-radius:16px}
+aside{border-bottom:1px solid var(--line);border-radius:16px}
+.fV,.fD{box-shadow:none}
+th{background:transparent;color:var(--mut);border-bottom:2px solid var(--line);font-size:12.5px}
+thead th:first-child,thead th:last-child{border-radius:0}
+td a,.pl-team{text-decoration:none;color:var(--ink);font-weight:600}
+td a:hover,.pl-team:hover{text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:3px}
+.kpi{background:var(--soft);color:var(--ink);box-shadow:none;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.kpi b{color:var(--blue);text-shadow:none;font:700 28px/1 "Chakra Petch","Barlow Condensed",Barlow,system-ui,sans-serif}
+.kpi span{color:var(--mut)!important;line-height:1.35}
+.r-s{background:var(--soft);color:var(--mut)}.r-s.w{color:var(--ink)}
+.r-sc{background:var(--soft);color:var(--ink)}.r-sc i,.r-sc small{color:var(--mut)}
+.thr-leg{color:var(--mut)}
+.tabcard{padding-top:4px}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px}.tabs::-webkit-scrollbar{display:none}
+.tab{padding-inline:14px}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+.subtab{min-height:36px;padding:0 14px;border-radius:99px;font-size:14px;font-weight:600;background:var(--soft);color:var(--mut);border:1px solid var(--line)}
+.subtab:hover{color:var(--ink)}
+.subtab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabbody{padding-top:16px}
+.hbtn{min-height:34px;width:34px;padding:0;display:inline-grid;place-items:center;border-radius:99px;border:1px solid #ffffff2e;background:transparent;color:#e9eef3;align-self:center}
+.hbtn svg,.bnav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.hbtn .fill,.bnav .fill{fill:currentColor;stroke:none}
+.bnav,.pick-bg{display:none}
+@media(max-width:600px){.tabs{display:flex;grid-template-columns:none;gap:6px;border-bottom:0;padding-bottom:2px}
+.tab{white-space:nowrap;border-radius:99px;min-height:40px;padding:0 14px;flex:none}
+.subtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.subtab{flex:none}}
+@media(max-width:860px){
+header{padding:10px 14px;gap:8px;flex-wrap:nowrap}header .brand{flex:1 1 auto;gap:10px}header h1{font-size:22px}
+header .brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header #homeBtn,header #liveNav,header #loginBtn{display:none!important}
+.logo{width:38px;height:38px}.logo svg{width:38px;height:38px}
+.wrap{padding-top:16px}
+aside{display:none}
+.bnav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #0000001a}
+.bnav button{border:0;background:none;min-height:54px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--mut);border-radius:10px;padding:0}
+.bnav svg{width:22px;height:22px}.bnav button.on,.bnav button[aria-expanded=true]{color:var(--blue)}
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+.lv-toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+body.pick aside{display:block!important;position:fixed;z-index:25;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));top:auto;max-height:78vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px;box-shadow:0 -10px 40px #0004}
+body.pick aside #q,body.pick aside #list,body.pick aside #addTeam,body.pick aside>p{display:block!important}
+body.pick aside .chips,body.pick aside .legend{display:flex!important}
+body.pick aside .mob{display:none!important}
+body.pick .pick-bg{display:block;position:fixed;inset:0;z-index:24;background:#0008;border:0;border-radius:0;min-height:0}
+.locked .bnav{display:none}body.locked{padding-bottom:0}}
 .ro [data-imp]{display:none!important}.imp-prev:empty{display:none}.imp-prev{background:var(--soft);border-radius:10px;padding:10px 12px}.imp-prev p{margin:0 0 6px}.imp-bad{color:var(--red)}.imp-t{font-size:14px;margin:4px 0 6px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -237,6 +285,7 @@ td a{color:inherit;font-weight:600;text-decoration:underline;text-decoration-col
   <button id="liveNav" class="wo" type="button"><span class="live-dot" aria-hidden="true"></span>Saisie de match</button>
   <button id="loginBtn" type="button">Connexion staff</button>
   <button class="online" id="onlineBtn" type="button" hidden aria-haspopup="dialog"><span class="on-dot" aria-hidden="true"></span><span id="onlineN">0</span><span class="on-l"> en ligne</span></button>
+  <button class="hbtn" id="themeBtn" type="button" title="Thème clair ou sombre" aria-label="Thème"></button>
   <button class="verbadge" id="verbadge" type="button" title="Nouveautés de chaque version"></button>
   <dialog id="onlineD" aria-labelledby="onlineT"><div class="chl-h"><h2 id="onlineT">Connectés en ce moment</h2><button class="sm" type="button" id="onlineX">Fermer</button></div><ul id="onlineL" class="onl"></ul><p class="muted" style="margin:8px 0 0;font-size:13px">Mis à jour en temps réel. Les joueuses apparaissent avec le nom saisi à la connexion.</p></dialog>
   <dialog id="chlog" aria-labelledby="chlogT"><div class="chl-h"><h2 id="chlogT">Nouveautés de Ligne Bleue</h2><button class="sm" type="button" id="chlogX">Fermer</button></div><div id="chlogB"></div></dialog>
@@ -251,8 +300,9 @@ td a{color:inherit;font-weight:600;text-decoration:underline;text-decoration-col
       
       
     </div>
+    <div class="legend thr-leg" style="margin:2px 0 4px;font-size:13px;gap:10px" aria-label="Légende des niveaux de menace"><span>Menace :</span><span><i class="dot d3" style="width:10px;height:10px;border-radius:50%"></i>forte</span><span><i class="dot d2" style="width:10px;height:10px;border-radius:50%"></i>moyenne</span><span><i class="dot d1" style="width:10px;height:10px;border-radius:50%"></i>faible</span><span><i class="dot" style="width:10px;height:10px;border-radius:50%"></i>non évaluée</span></div>
     <div id="list"></div>
-    <div class="legend" style="margin:12px 0 0;font-size:13px;gap:10px" aria-label="Légende des niveaux de menace"><span>Menace :</span><span><i class="dot d3" style="width:10px;height:10px;border-radius:50%"></i>forte</span><span><i class="dot d2" style="width:10px;height:10px;border-radius:50%"></i>moyenne</span><span><i class="dot d1" style="width:10px;height:10px;border-radius:50%"></i>faible</span><span><i class="dot" style="width:10px;height:10px;border-radius:50%"></i>non évaluée</span></div>
+    
     <button id="addTeam" class="sm" type="button" style="margin-top:12px;width:100%">+ Ajouter une équipe</button>
     <div class="appver" id="appver"></div>
   </aside>
@@ -261,6 +311,13 @@ td a{color:inherit;font-weight:600;text-decoration:underline;text-decoration-col
 <script src="config.js"></script>
 <script src="club.config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<button class="pick-bg" type="button" aria-label="Fermer la liste des équipes" tabindex="-1"></button>
+<nav class="bnav" aria-label="Navigation">
+  <button type="button" id="bnHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></button>
+  <button type="button" id="bnTeams" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Équipes</span></button>
+  <button type="button" id="bnLive" class="wo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" class="fill"/></svg><span>Saisie</span></button>
+  <button type="button" id="bnAcct"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Compte</span></button>
+</nav>
 <div class="ov" id="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><h3 id="dlgT"></h3><form id="dlgF"><div class="fgrid" id="dlgG"></div><div class="bar-actions"><button type="submit" class="pri">Enregistrer</button><button type="button" id="dlgX">Annuler</button></div></form></div></div>
 <script>
 {
@@ -737,12 +794,13 @@ const rinkBase=()=>`<path d="M2 128 V30 Q2 2 30 2 H170 Q198 2 198 30 V128 Z" fil
   <circle cx="56" cy="52" r="1.6" fill="var(--red)"/><circle cx="144" cy="52" r="1.6" fill="var(--red)"/>
   <rect x="72" y="16" width="56" height="46" fill="var(--y)" opacity=".12"/>
   <line x1="2" y1="124" x2="198" y2="124" stroke="var(--blue)" stroke-width="3"/>`;
-const APP_VERSION='3.3';
+const APP_VERSION='3.4';
 const CHANGELOG=[
+ ['3.4','2026-12-18',['Interface allégée : cartes et chiffres clés en clair, tableaux plus lisibles.','Fiche équipe : onglets regroupés sur une ligne (Aperçu, Effectif, Matchs, Analyse, Tactique, Fiche de match) avec sous-onglets.','Téléphone et tablette : en-tête compact et barre de navigation en bas (Accueil, Équipes, Saisie, Compte).','Thème clair, sombre ou automatique.','Légende des niveaux de menace en haut de la liste des équipes.']],
  ['3.3','2026-12-11',['Import depuis un tableur (Excel, LibreOffice, Google Sheets ou CSV) : calendrier et résultats, effectifs, équipes, avec aperçu avant enregistrement et modèles à télécharger.']],
  ['3.2','2026-12-11',['Adaptable à toute ligue mineure via club.config.js : textes au masculin ou au féminin, divisions et poules, barème de points et matchs nuls, nombre et durée des tiers, fédération et liens facultatifs.']],
  ['3.1','2026-12-11',['Première publication open source (licence AGPL-3.0).']]];
-const APP_DATE='2026-12-11';
+const APP_DATE='2026-12-18';
 /* ---------- fiche de match imprimable / PDF ---------- */
 function printFiche(id){const t=T(id),o=off(id),sc=S.scout[id]||{},ff=S.ff.teams[id]||{},A=ageOf(id),M=moments(id),D=discipline(id),LA=linkAnalysis(id),H=h2hRows(id);
  const G=S.games.filter(g=>((g.home===ME&&g.away===id)||(g.away===ME&&g.home===id))&&!played(g)&&g.date>=todayISO()).sort((a,b)=>String(a.date).localeCompare(String(b.date)))[0];
@@ -791,18 +849,22 @@ function printFiche(id){const t=T(id),o=off(id),sc=S.scout[id]||{},ff=S.ff.teams
  const w=window.open('','_blank');if(!w){flash('Le navigateur a bloqué la fenêtre : autorisez les fenêtres pour ce site, puis réessayez.');return}w.document.open();w.document.write(html);w.document.close()}
 let ONLINE=[],PRES=null;
 function placeLabel(){return V.live!=null?'Saisie de match':V.team?'Fiche '+T(V.team).name:'Tableau de bord'}
-function updOnline(){const b=$('#onlineBtn');if(!b)return;if(!AUTHED||!ONLINE.length){b.hidden=true;return}b.hidden=false;$('#onlineN').textContent=ONLINE.length;b.title=ONLINE.map(x=>x.n).join(', ');
+function updOnline(){const b=$('#onlineBtn');if(!b)return;if(!AUTHED||!ONLINE.length){b.hidden=true;return}b.hidden=false;const solo=ONLINE.length===1&&ONLINE[0].me;$('#onlineN').textContent=solo?'Juste vous':ONLINE.length;b.querySelector('.on-l').hidden=solo;b.title=ONLINE.map(x=>x.n).join(', ');
  const L=$('#onlineL');if(L&&$('#onlineD').open)L.innerHTML=onlineList()}
 function onlineList(){const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'à l\'instant':m<60?'depuis '+m+' min':'depuis '+Math.floor(m/60)+' h'};
  return[...ONLINE].sort((a,b)=>(a.r==='staff'?0:1)-(b.r==='staff'?0:1)||String(a.n).localeCompare(String(b.n),'fr')).map(x=>`<li><span class="on-av ${x.r==='staff'?'st':''}">${esc(String(x.n||'?').charAt(0).toUpperCase())}</span><span><b>${esc(x.n||''+tw('Inconnue')+'')}</b>${x.me?' <span class="tag">vous</span>':''}<small>${x.r==='staff'?'Staff':''+tw('Joueuse')+''} · ${esc(x.p||'')} · ${ago(x.t0||Date.now())}</small></span></li>`).join('')}
 function presTrack(){try{if(PRES&&PRES.__me)PRES.track({...PRES.__me,p:placeLabel()})}catch(e){}}
 const TABS=[['apercu','Aperçu'],['effectif','Effectif'],['lignes','Lignes'],['matchs','Matchs'],['tirs','Carte des tirs'],['cage',''+tw('Gardienne')+''],['moments','Moments clés'],['discipline','Discipline'],['tactique','Tactique'],['fiche','Fiche de match']];
+const TABG=[['apercu','Aperçu',['apercu']],['effectif','Effectif',['effectif','lignes']],['matchs','Matchs',['matchs']],['analyse','Analyse',['tirs','cage','moments','discipline']],['tactique','Tactique',['tactique']],['fiche','Fiche de match',['fiche']]];
+const TABL=Object.fromEntries(TABS),SUBT={};
+function tabsHtml(){if(V.tab==='notes')V.tab='tactique';const cur=TABG.find(g=>g[2].includes(V.tab))||TABG[0];SUBT[cur[0]]=V.tab;
+ return`<div class="tabs" role="tablist" aria-label="Rubriques">${TABG.map(([g,l,L])=>`<button class="tab" role="tab" ${L.length>1?`data-tabg="${g}"`:`data-tab="${L[0]}"`} aria-selected="${g===cur[0]}">${l}</button>`).join('')}</div>${cur[2].length>1?`<div class="subtabs" role="tablist" aria-label="${esc(cur[1])}">${cur[2].map(k=>`<button class="subtab" role="tab" data-tab="${k}" aria-selected="${V.tab===k}">${esc(TABL[k])}</button>`).join('')}</div>`:''}`}
 function teamView(id){const t=T(id),s=stats(id,t.lg),sc=S.scout[id]||{};
- const lvl=['Non évaluée','Faible','Moyenne','Forte'][threat(id)];
+ const lvl=['non évaluée','faible','moyenne','forte'][threat(id)];
  return`<div class="card hero"><div><div class="meta">${t.lg?esc(divName(t.lg)):''}${t.pool?' · Poule '+esc(t.pool):''} · menace ${lvl}</div><h2>${esc(t.name)}</h2>
  <div class="meta">${(sc.coach||S.ff.teams[id]?.coach)?'Staff : '+esc(sc.coach||S.ff.teams[id].coach)+' · ':''}${s.gp?`${s.gp} match(s) détaillé(s) dans l'outil`:'Aucun match détaillé saisi'}</div>${s.form.length?`<div class="form" aria-label="Forme récente">${s.form.map(chip).join('')}</div>`:''}${id!==ME?`<div class="bar-actions wo" style="margin:12px 0 0"><button class="live-btn" type="button" data-livef="${esc(id)}"><span class="live-dot" aria-hidden="true"></span>Saisir un match</button></div>`:''}</div>
  ${(()=>{const o=off(id);return o?`<div class="pts">${esc(o.pts)}<span style="font-size:.45em;margin-left:6px">pts</span><small>${o.rank}e · ${esc(o.gp)} MJ · BP ${esc(o.gf)} / BC ${esc(o.ga)} · ${o.pen===''||o.pen==null?'':esc(o.pen)+' min pén.<br>'}${o.src==='off'?'classement officiel':'classement calculé'}</small></div>`:`<div class="pts">–<small>classement officiel non saisi</small></div>`})()}</div>
- <div class="card" style="padding-top:6px"><div class="tabs" role="tablist">${TABS.filter(([k])=>k!=='notes'||canW).map(([k,l])=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${V.tab===k}">${l}</button>`).join('')}</div><div style="padding-top:16px">${(V.tab==='notes'?(V.tab='tactique',PANE.tactique):(PANE[V.tab]||PANE.apercu))(id,t,s,sc)}</div></div>`}
+ <div class="card tabcard">${tabsHtml()}<div class="tabbody">${(V.tab==='notes'?(V.tab='tactique',PANE.tactique):(PANE[V.tab]||PANE.apercu))(id,t,s,sc)}</div></div>`}
 
 function cmpRow(label,a,b,fmt,lowGood){const mx=Math.max(a??0,b??0)||1;
  return`<div class="row"><div>${label}${lowGood?' <span class="muted">(bas = mieux)</span>':''}</div><div><div class="bar a"><i style="width:${a==null?0:a/mx*100}%"></i><em>${fmt(a)}</em></div><div class="bar b"><i style="width:${b==null?0:b/mx*100}%"></i><em>${fmt(b)}</em></div></div></div>`}
@@ -919,9 +981,9 @@ function loginView(){return`<div class="card hero" style="grid-template-columns:
  <div class="card" style="max-width:520px"><form id="loginF"><div class="fgrid" style="grid-template-columns:minmax(0,1fr)"><label for="l_nom">Nom de famille<input id="l_nom" name="nom" autocomplete="family-name" autocapitalize="characters" required></label><label for="l_pw">Mot de passe de l'équipe<input id="l_pw" name="pw" type="password" autocomplete="current-password" required></label></div><div class="bar-actions"><button class="pri" type="submit">Se connecter</button></div></form>
  <p class="muted" style="margin:8px 0 0">Staff : <button type="button" class="sm" id="staffLogin">recevoir un lien de connexion par e-mail</button></p></div>`}
 function render(){{const ch=document.querySelector('aside .chips');if(ch&&!ch.dataset.built){ch.dataset.built='1';ch.insertAdjacentHTML('beforeend',DIVS.map(d=>`<button class="chip" data-lg="${esc(d.id)}" aria-pressed="false">${esc(d.name)}</button>`).join(''));if(DIVS.length<2)ch.style.display='none'}}{const cl=document.getElementById('clubLine');if(cl&&cl.textContent==='Saison')cl.textContent=CLUBN+' · Saison '+(CLUB.season||'')}{const v=$('#appver'),vb=$('#verbadge'),txt='version '+APP_VERSION+' du '+new Date(APP_DATE+'T12:00').toLocaleDateString('fr-FR');if(v&&!v.textContent)v.textContent='Ligne Bleue · '+txt;if(vb&&!vb.textContent){vb.textContent='v'+APP_VERSION;vb.setAttribute('aria-label','Version '+APP_VERSION+' : voir les nouveautés')}}if(!AUTHED){document.body.classList.add('locked');$('#list').innerHTML='';$('#main').innerHTML=loginView();return}document.body.classList.remove('locked');renderList();const m=$('#main');
- document.body.classList.toggle('in-live',V.live!=null);m.innerHTML=V.live!=null?(V.live?liveView(V.live):pickerView()):V.team?teamView(V.team):home();resolveNames()}
+ document.body.classList.toggle('in-live',V.live!=null);{const st=(id,on)=>{const x=$(id);if(x)x.classList.toggle('on',on)};st('#bnHome',V.live==null&&!V.team);st('#bnLive',V.live!=null);st('#bnTeams',V.live==null&&!!V.team)}m.innerHTML=V.live!=null?(V.live?liveView(V.live):pickerView()):V.team?teamView(V.team):home();resolveNames()}
 async function resolveNames(){}
-function route(){setTimeout(presTrack,0);const h=location.hash.slice(1);V.live=h==='live'?'':h.startsWith('live-')?h.slice(5):null;const nt=h.startsWith('t-')?h.slice(2):null;if(nt!==V.team)V.tab=V.tab||'apercu';V.team=nt;render();window.scrollTo({top:0})}
+function route(){setTimeout(presTrack,0);setPick(false);const h=location.hash.slice(1);V.live=h==='live'?'':h.startsWith('live-')?h.slice(5):null;const nt=h.startsWith('t-')?h.slice(2):null;if(nt!==V.team)V.tab=V.tab||'apercu';V.team=nt;render();window.scrollTo({top:0})}
 
 /* ---------- forms ---------- */
 let onSave=null;
@@ -1034,6 +1096,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
    if(t===ME&&(k==='tir'||k==='pen')){liveAdd(k,t);render();return}
    st.k=k;st.team=t;st.mode=k==='pen'?'pen':(k==='but'&&t===ME?'cage':'rink');render();return}}
  if(b.dataset.lg){V.lg=b.dataset.lg;document.querySelectorAll('[data-lg]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderList();return}
+ if(b.dataset.tabg){const g=TABG.find(x=>x[0]===b.dataset.tabg);if(g){V.tab=SUBT[g[0]]&&g[2].includes(SUBT[g[0]])?SUBT[g[0]]:g[2][0];render()}return}
  if(b.dataset.tab){V.tab=b.dataset.tab;render();return}
  if(b.dataset.kind){V.kind=b.dataset.kind;render();return}
  if(b.dataset.sit){V.sit=b.dataset.sit;render();return}
@@ -1071,6 +1134,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='homeBtn'){location.hash='';V.team=null;render()}
  
  if(b.id==='addTeam')openForm('Ajouter une équipe (tournoi, amical, nouvelle engagée)',[{k:'name',l:'Nom',r:1},{k:'lg',l:'Championnat',t:'select',o:[...DIVS.map(d=>[d.id,d.name]),['X','Autre']]},{k:'pool',l:'Poule',t:'select',o:['',...new Set(DIVS.flatMap(d=>d.pools||[]))]}],{},o=>{const sid='x-'+o.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);if(all().some(t=>t.id===sid))return flash('Cette équipe existe déjà.');save('custom',null,{...o,id:sid})})});
+function setPick(on){document.body.classList.toggle('pick',on);const x=$('#bnTeams');if(x)x.setAttribute('aria-expanded',String(on));}
+const THEMES=[['','auto','Thème : automatique (suit l\'appareil)'],['light','clair','Thème : clair'],['dark','sombre','Thème : sombre']];
+function applyTheme(t){if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;const b=$('#themeBtn');if(b){const x=THEMES.find(z=>z[0]===t)||THEMES[0];b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" class="fill"/></svg>`;b.title=x[2]+' · cliquer pour changer';b.setAttribute('aria-label',x[2]);b.dataset.t=x[1]}}
+{let t='';try{t=localStorage.getItem('lb_theme')||''}catch(e){}applyTheme(t)}
+document.addEventListener('click',e=>{if(e.target.closest('aside .tl'))setTimeout(()=>setPick(false),0);const b=e.target.closest('#themeBtn,#bnHome,#bnTeams,#bnLive,#bnAcct,.pick-bg');if(!b)return;
+ if(b.id==='themeBtn'){const cur=document.documentElement.dataset.theme||'';const nx=THEMES[(THEMES.findIndex(z=>z[0]===cur)+1)%THEMES.length][0];try{localStorage.setItem('lb_theme',nx)}catch(e){}applyTheme(nx);flash(THEMES.find(z=>z[0]===nx)[2]);return}
+ if(b.id==='bnHome'){setPick(false);$('#homeBtn').click();return}
+ if(b.id==='bnTeams'){setPick(!document.body.classList.contains('pick'));return}
+ if(b.id==='bnLive'){setPick(false);$('#liveNav').click();return}
+ if(b.id==='bnAcct'){setPick(false);$('#loginBtn').click();return}
+ if(b.classList.contains('pick-bg'))setPick(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('pick'))setPick(false)});
 document.addEventListener('change',e=>{if(e.target.id==='teamSel'){location.hash=e.target.value?'t-'+e.target.value:'';if(!e.target.value){V.team=null;render()}return}if(e.target.id==='posF'){V.pos=e.target.value;render()}if(e.target.id==='sortF'){V.sort=e.target.value;render()}
  if(e.target.id==='thr'&&guard()){const id=V.team;write(()=>db.collection('scout').doc(id).set({...(S.scout[id]||{}),threat:+e.target.value,updatedAt:new Date().toISOString()}))}
  if(e.target.id==='shotGame'||e.target.id==='netGame')V.shotGame=e.target.value;
