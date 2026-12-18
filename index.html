@@ -292,6 +292,8 @@ body.pick .pick-bg{display:block;position:fixed;inset:0;z-index:24;background:#0
 @media(max-width:600px){.sync .sync-t{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .numgrid.mini{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px;margin-bottom:4px}.numgrid.mini .nb{min-height:40px;padding:2px}.numgrid.mini .nb b{font-size:16px}.lv-shp{margin:0 0 6px;font-weight:600;color:var(--blue)}
 .fo-lab{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.fo-lab .sm{min-height:32px;font-size:13px}
+#acctD{border:0;border-radius:16px;padding:18px 20px;width:min(420px,calc(100% - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0007}#acctD::backdrop{background:#0009}#acctD button{color:var(--ink);background:var(--card);border:1px solid var(--line)}#acctD h2{color:var(--ink)}.acct-l{display:grid;gap:8px}.acct-l button{text-align:left}#acctD .warn{color:var(--red)}
+.onl small+small{margin-top:1px}
 .ro [data-imp]{display:none!important}.imp-prev:empty{display:none}.imp-prev{background:var(--soft);border-radius:10px;padding:10px 12px}.imp-prev p{margin:0 0 6px}.imp-bad{color:var(--red)}.imp-t{font-size:14px;margin:4px 0 6px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -306,6 +308,7 @@ body.pick .pick-bg{display:block;position:fixed;inset:0;z-index:24;background:#0
   <button class="sync" id="syncBtn" type="button" hidden><span class="sync-d" aria-hidden="true"></span><span class="sync-t"></span></button>
   <button class="hbtn" id="themeBtn" type="button" title="Thème clair ou sombre" aria-label="Thème"></button>
   <button class="verbadge" id="verbadge" type="button" title="Nouveautés de chaque version"></button>
+  <dialog id="acctD" aria-labelledby="acctT"><div class="chl-h"><h2 id="acctT">Mon compte</h2><button class="sm" type="button" id="acctX">Fermer</button></div><div id="acctB"></div></dialog>
   <dialog id="onlineD" aria-labelledby="onlineT"><div class="chl-h"><h2 id="onlineT">Connectés en ce moment</h2><button class="sm" type="button" id="onlineX">Fermer</button></div><ul id="onlineL" class="onl"></ul><p class="muted" style="margin:8px 0 0;font-size:13px">Mis à jour en temps réel. Les joueuses apparaissent avec le nom saisi à la connexion.</p></dialog>
   <dialog id="chlog" aria-labelledby="chlogT"><div class="chl-h"><h2 id="chlogT">Nouveautés de Ligne Bleue</h2><button class="sm" type="button" id="chlogX">Fermer</button></div><div id="chlogB"></div></dialog>
   
@@ -848,7 +851,7 @@ const rinkBase=()=>`<path d="M2 128 V30 Q2 2 30 2 H170 Q198 2 198 30 V128 Z" fil
   <line x1="2" y1="124" x2="198" y2="124" stroke="var(--blue)" stroke-width="3"/>`;
 const APP_VERSION='3.6';
 const CHANGELOG=[
- ['3.6','2026-12-18',['Saisie hors connexion : sans réseau, les actions sont gardées sur le téléphone et envoyées automatiquement au retour du réseau.','Saisie de match : tireur ou '+tw('tireuse')+' (facultatif) sur les tirs et buts de votre équipe ; Analyse › Carte des tirs : tableau et filtre par tireur ou '+tw('tireuse')+'.','Engagements : ligne prioritaire modifiable depuis la saisie, pour tout le staff.']],
+ ['3.6','2026-12-18',['Saisie hors connexion : sans réseau, les actions sont gardées sur le téléphone et envoyées automatiquement au retour du réseau.','Saisie de match : tireur ou '+tw('tireuse')+' (facultatif) sur les tirs et buts de votre équipe ; Analyse › Carte des tirs : tableau et filtre par tireur ou '+tw('tireuse')+'.','Engagements : ligne prioritaire modifiable depuis la saisie, pour tout le staff.','Mobile : bouton « Compte » avec déconnexion confirmée ; connectés regroupés par personne (ordinateur, téléphone, tablette).']],
  ['3.5','2026-12-18',['Coupe (facultatif, réglage cup de club.config.js) : carte au tableau de bord, filtre, badge dans les matchs, tour dans le formulaire ; hors classements et statistiques de championnat.','Saisie de match : tirs et buts des deux équipes placés sur la patinoire, chaque but ensuite dans la cage (gardien·ne de l\'équipe qui encaisse) ; cartes vides à chaque tiers et bouton « Valider le tiers » ; plus de saisie des pénalités (données officielles).','Engagements : ligne prioritaire de joueurs ou '+tw('joueuses')+' (réglage faceoffPriority) ; nouvel onglet Analyse › Engagements (par joueur·se, match, tiers et zone).','Analyse : filtre par match et par tiers sur la carte des tirs et l\'onglet gardien·ne.','Tableau de bord : suggestions visibles seulement en mode « Mettre à jour ».']],
  ['3.4','2026-12-18',['Interface allégée : cartes et chiffres clés en clair, tableaux plus lisibles.','Fiche équipe : onglets regroupés sur une ligne (Aperçu, Effectif, Matchs, Analyse, Tactique, Fiche de match) avec sous-onglets.','Téléphone et tablette : en-tête compact et barre de navigation en bas (Accueil, Équipes, Saisie, Compte).','Thème clair, sombre ou automatique.','Légende des niveaux de menace en haut de la liste des équipes.']],
  ['3.3','2026-12-11',['Import depuis un tableur (Excel, LibreOffice, Google Sheets ou CSV) : calendrier et résultats, effectifs, équipes, avec aperçu avant enregistrement et modèles à télécharger.']],
@@ -903,10 +906,13 @@ function printFiche(id){const t=T(id),o=off(id),sc=S.scout[id]||{},ff=S.ff.teams
  const w=window.open('','_blank');if(!w){flash('Le navigateur a bloqué la fenêtre : autorisez les fenêtres pour ce site, puis réessayez.');return}w.document.open();w.document.write(html);w.document.close()}
 let ONLINE=[],PRES=null;
 function placeLabel(){return V.live!=null?'Saisie de match':V.team?'Fiche '+T(V.team).name:'Tableau de bord'}
-function updOnline(){const b=$('#onlineBtn');if(!b)return;if(!AUTHED||!ONLINE.length){b.hidden=true;return}b.hidden=false;const solo=ONLINE.length===1&&ONLINE[0].me;$('#onlineN').textContent=solo?'Juste vous':ONLINE.length;b.querySelector('.on-l').hidden=solo;b.title=ONLINE.map(x=>x.n).join(', ');
+function devType(){const u=navigator.userAgent||'';if(/iPad|Tablet/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)||(/Android/i.test(u)&&!/Mobi/i.test(u)))return'tablette';if(/Mobi|iPhone|Android/i.test(u))return'téléphone';return'ordinateur'}
+function onlineGroups(){const G=new Map();for(const x of ONLINE){const k=(x.r||'')+'|'+String(x.n||'').toLowerCase();const g=G.get(k)||{n:x.n,r:x.r,me:false,devs:[],t0:x.t0||Date.now(),p:x.p,pt:0};g.me=g.me||!!x.me;g.devs.push({d:x.dev||'appareil',p:x.p||'',me:!!x.me});g.t0=Math.min(g.t0,x.t0||Date.now());G.set(k,g)}return[...G.values()]}
+function updOnline(){const b=$('#onlineBtn');if(!b)return;if(!AUTHED||!ONLINE.length){b.hidden=true;return}b.hidden=false;const G=onlineGroups(),solo=G.length===1&&G[0].me;$('#onlineN').textContent=solo?'Juste vous':G.length;b.querySelector('.on-l').hidden=solo;b.title=G.map(x=>x.n).join(', ');
  const L=$('#onlineL');if(L&&$('#onlineD').open)L.innerHTML=onlineList()}
 function onlineList(){const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'à l\'instant':m<60?'depuis '+m+' min':'depuis '+Math.floor(m/60)+' h'};
- return[...ONLINE].sort((a,b)=>(a.r==='staff'?0:1)-(b.r==='staff'?0:1)||String(a.n).localeCompare(String(b.n),'fr')).map(x=>`<li><span class="on-av ${x.r==='staff'?'st':''}">${esc(String(x.n||'?').charAt(0).toUpperCase())}</span><span><b>${esc(x.n||''+tw('Inconnue')+'')}</b>${x.me?' <span class="tag">vous</span>':''}<small>${x.r==='staff'?'Staff':''+tw('Joueuse')+''} · ${esc(x.p||'')} · ${ago(x.t0||Date.now())}</small></span></li>`).join('')}
+ const cnt=L=>{const c={};L.forEach(d=>c[d.d]=(c[d.d]||0)+1);return Object.entries(c).map(([d,n])=>n>1?n+' '+d+(d.endsWith('e')?'s':'s'):d).join(' et ')};
+ return onlineGroups().sort((a,b)=>(b.me?1:0)-(a.me?1:0)||(a.r==='staff'?0:1)-(b.r==='staff'?0:1)||String(a.n).localeCompare(String(b.n),'fr')).map(x=>`<li><span class="on-av ${x.r==='staff'?'st':''}">${esc(String(x.n||'?').charAt(0).toUpperCase())}</span><span><b>${esc(x.n||''+tw('Inconnue')+'')}</b>${x.me?' <span class="tag">vous</span>':''}<small>${x.r==='staff'?'Staff':''+tw('Joueuse')+''} · sur ${esc(cnt(x.devs))} · ${ago(x.t0)}</small><small>${x.devs.map(d=>esc(d.d.charAt(0).toUpperCase()+d.d.slice(1))+' : '+esc(d.p)+(d.me?' (cet appareil)':'')).join(' · ')}</small></span></li>`).join('')}
 function presTrack(){try{if(PRES&&PRES.__me)PRES.track({...PRES.__me,p:placeLabel()})}catch(e){}}
 const TABS=[['apercu','Aperçu'],['effectif','Effectif'],['lignes','Lignes'],['matchs','Matchs'],['tirs','Carte des tirs'],['cage',''+tw('Gardienne')+''],['moments','Moments clés'],['discipline','Discipline'],['engag','Engagements'],['tactique','Tactique'],['fiche','Fiche de match']];
 const TABG=[['apercu','Aperçu',['apercu']],['effectif','Effectif',['effectif','lignes']],['matchs','Matchs',['matchs']],['analyse','Analyse',['tirs','cage','moments','discipline','engag']],['tactique','Tactique',['tactique']],['fiche','Fiche de match',['fiche']]];
@@ -1222,6 +1228,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='homeBtn'){location.hash='';V.team=null;render()}
  
  if(b.id==='addTeam')openForm('Ajouter une équipe (tournoi, amical, nouvelle engagée)',[{k:'name',l:'Nom',r:1},{k:'lg',l:'Championnat',t:'select',o:[...DIVS.map(d=>[d.id,d.name]),['X','Autre']]},{k:'pool',l:'Poule',t:'select',o:['',...new Set(DIVS.flatMap(d=>d.pools||[]))]}],{},o=>{const sid='x-'+o.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);if(all().some(t=>t.id===sid))return flash('Cette équipe existe déjà.');save('custom',null,{...o,id:sid})})});
+function openAcct(){const d=$('#acctD');if(!d)return;const G=onlineGroups(),me=G.find(g=>g.me),th=(document.documentElement.dataset.theme||'');
+ $('#acctB').innerHTML=`<p style="margin:0 0 4px"><b>${esc(uname||'Compte')}</b> · ${canW?'staff (peut modifier)':'lecture seule'}</p><p class="muted" style="margin:0 0 12px">Cet appareil : ${esc(devType())}${me&&me.devs.length>1?' · aussi connecté(e) sur '+esc(me.devs.filter(x=>!x.me).map(x=>x.d).join(', ')):''}</p>
+ <div class="acct-l"><button type="button" data-acct="theme">Thème : ${th==='dark'?'sombre':th==='light'?'clair':'automatique'}</button><button type="button" data-acct="online">Qui est connecté</button><button type="button" data-acct="chlog">Nouveautés (v${esc(APP_VERSION)})</button><button type="button" class="warn" data-acct="out">Se déconnecter</button></div>`;
+ if(d.showModal&&!d.open)d.showModal();else d.setAttribute('open','')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-acct],#acctX');if(!b)return;const d=$('#acctD');
+ if(b.id==='acctX'){d.close?d.close():d.removeAttribute('open');return}
+ const a=b.dataset.acct;if(a==='theme'){$('#themeBtn').click();openAcct();return}
+ if(a==='online'){d.close&&d.close();$('#onlineBtn').hidden=false;$('#onlineBtn').click();return}
+ if(a==='chlog'){d.close&&d.close();$('#verbadge').click();return}
+ if(a==='out'){if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmer la déconnexion';return}d.close&&d.close();$('#loginBtn').click()}});
 function setPick(on){document.body.classList.toggle('pick',on);const x=$('#bnTeams');if(x)x.setAttribute('aria-expanded',String(on));}
 const THEMES=[['','auto','Thème : automatique (suit l\'appareil)'],['light','clair','Thème : clair'],['dark','sombre','Thème : sombre']];
 function applyTheme(t){if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;const b=$('#themeBtn');if(b){const x=THEMES.find(z=>z[0]===t)||THEMES[0];b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" class="fill"/></svg>`;b.title=x[2]+' · cliquer pour changer';b.setAttribute('aria-label',x[2]);b.dataset.t=x[1]}}
@@ -1232,7 +1248,7 @@ document.addEventListener('click',e=>{if(e.target.closest('aside .tl'))setTimeou
  if(b.id==='bnHome'){setPick(false);$('#homeBtn').click();return}
  if(b.id==='bnTeams'){setPick(!document.body.classList.contains('pick'));return}
  if(b.id==='bnLive'){setPick(false);$('#liveNav').click();return}
- if(b.id==='bnAcct'){setPick(false);$('#loginBtn').click();return}
+ if(b.id==='bnAcct'){setPick(false);openAcct();return}
  if(b.classList.contains('pick-bg'))setPick(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('pick'))setPick(false)});
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('cup-d')){V.cupO=V.cupO||{};V.cupO[d.dataset.cupr]=d.open}},true);
@@ -1312,7 +1328,7 @@ route();
   if(AUTHED){statusMsg='';await loadAll();if(qGet().length){for(const o of qGet())local(o);setTimeout(()=>flushQ(),500)}startRT();startPres(u,staff)}else{stopPres();for(const k in H)CACHE[k].clear();for(const k in H)push(k);render()}}
  function stopPres(){try{if(PRES)sb.removeChannel(PRES)}catch(e){}PRES=null;ONLINE=[];updOnline()}
  function startPres(u,staff){stopPres();const key=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
-  const me={n:uname||(staff?'Staff':''+tw('Joueuse')+''),r:staff?'staff':''+tw('joueuse')+'',t0:Date.now(),p:placeLabel()};
+  const me={n:uname||(staff?'Staff':''+tw('Joueuse')+''),r:staff?'staff':''+tw('joueuse')+'',t0:Date.now(),p:placeLabel(),dev:devType()};
   try{const ch=sb.channel('presence-lb',{config:{presence:{key}}});PRES=ch;ch.__me=me;
    ch.on('presence',{event:'sync'},()=>{try{const st=ch.presenceState();const L=[];for(const [k,arr] of Object.entries(st)){const x=(arr||[]).slice(-1)[0];if(x)L.push({...x,me:k===key})}ONLINE=L;updOnline()}catch(e){}});
    ch.subscribe(async status=>{if(status==='SUBSCRIBED'){try{await ch.track({...me,p:placeLabel()})}catch(e){}}})}catch(e){}}
