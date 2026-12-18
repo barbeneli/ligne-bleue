@@ -39,7 +39,7 @@ language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.joueuses where nom = lower(p_nom));
 $$;
 revoke all on function public.verifier_joueuse(text) from public;
-grant execute on function public.verifier_joueuse(text) to anon, authenticated;
+grant execute on function public.verifier_joueuse(text) to authenticated;  -- vérifié après le mot de passe de l'équipe
 
 -- Rôle de la personne connectée : 'staff', 'lecteur' ou null
 create or replace function public.mon_role() returns text

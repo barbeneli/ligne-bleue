@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 3.8 – 18 décembre 2026
+Audit de sécurité et d'accessibilité :
+- le nom de famille n'est vérifié qu'après le mot de passe d'équipe : impossible de tester des noms sans ce mot de passe (`schema.sql` ne donne plus l'accès à la vérification sans connexion) ;
+- le lien de connexion staff ne crée plus de compte pour une adresse inconnue ; le guide conseille de désactiver les inscriptions dans Supabase ;
+- la bibliothèque Supabase est vérifiée par empreinte (SRI) ;
+- nouveau fichier `_headers` pour Netlify : protection contre l'affichage dans une autre page, politique de sécurité du contenu (CSP), etc. ;
+- contrastes et libellés corrigés pour les lecteurs d'écran.
+
 ## 3.7 – 18 décembre 2026
 - **Changement de saison** (carte « Saisons » du tableau de bord, staff) : sauvegarde téléchargée automatiquement, puis archivage des matchs, tirs, cages, saisies, feuilles de match, classements et effectifs ; la nouvelle saison repart à vide. Notes du staff, tactique, joueurs et joueuses à surveiller, équipes ajoutées et ligne prioritaire sont conservés. Option pour effacer les numéros corrigés à la main.
 - **Saisons archivées** consultables en lecture seule, avec retour en un clic à la saison en cours.
