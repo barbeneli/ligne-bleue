@@ -20,6 +20,7 @@ Conçue pour le championnat Élite féminin de la Fédération française de hoc
 - **Saisie de match** en direct ou sur replay, même sans réseau : tirs et buts placés sur la patinoire (avec le tireur ou la tireuse, facultatif), buts dans la cage, engagements (joueur ou joueuse, zone), validation tiers par tiers, transfert automatique en fin de match.
 - **Coupe** (facultatif) : suivie à part, sans fausser les classements.
 - **Import depuis un tableur** (Excel, LibreOffice, Google Sheets ou CSV) : calendrier, résultats, effectifs et équipes, avec aperçu avant enregistrement. Aucune fédération particulière n'est nécessaire.
+- **Changement de saison** en un clic, saisons précédentes consultables.
 - Sauvegarde / restauration, présence en temps réel, interface mobile.
 
 ## Captures d'écran

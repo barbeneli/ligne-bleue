@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 3.7 – 18 décembre 2026
+- **Changement de saison** (carte « Saisons » du tableau de bord, staff) : sauvegarde téléchargée automatiquement, puis archivage des matchs, tirs, cages, saisies, feuilles de match, classements et effectifs ; la nouvelle saison repart à vide. Notes du staff, tactique, joueurs et joueuses à surveiller, équipes ajoutées et ligne prioritaire sont conservés. Option pour effacer les numéros corrigés à la main.
+- **Saisons archivées** consultables en lecture seule, avec retour en un clic à la saison en cours.
+
 ## 3.6 – 18 décembre 2026
 - **Saisie hors connexion** : sans réseau (patinoire mal couverte), les actions sont gardées sur le téléphone et envoyées automatiquement au retour du réseau. Un indicateur « en attente » s'affiche en haut de l'écran. Ne fermez pas la page tant qu'il reste des actions en attente.
 - **Tireur ou tireuse** (facultatif) sur les tirs et buts de votre équipe pendant la saisie ; Analyse › Carte des tirs : tableau par tireur ou tireuse (tirs, buts, réussite, part depuis l'enclave) et filtre.
